@@ -1,0 +1,319 @@
+{
+  "entities": {
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Global live configuration edited by admin and synced in real time to all devices.",
+      "type": "object",
+      "properties": {
+        "depositUpiId": { "type": "string", "description": "UPI ID displayed for deposit QR." },
+        "depositPayeeName": { "type": "string", "description": "Payee display name for UPI." },
+        "bannerPreset": { "type": "string", "description": "Selected dashboard banner preset enum name." },
+        "customBannerPath": { "type": "string", "description": "Optional banner image path or URL." },
+        "bannerHeadline": { "type": "string", "description": "Hero banner headline copy." },
+        "bannerEnabled": { "type": "boolean", "description": "Toggle hero banner visibility." },
+        "referralRewardCoins": { "type": "integer", "description": "Coins earned per verified referral." },
+        "minDepositAmount": { "type": "integer", "description": "Minimum deposit amount in INR." },
+        "minWithdrawalAmount": { "type": "integer", "description": "Minimum withdrawal coins." },
+        "supportContact": { "type": "string", "description": "WhatsApp support phone number." },
+        "maintenanceMode": { "type": "boolean", "description": "Global maintenance toggle." },
+        "gatewayProvider": { "type": "string", "description": "Payment gateway provider name." },
+        "gatewayEnabled": { "type": "boolean", "description": "Whether payment gateway checkout is enabled." },
+        "gatewayKeyId": { "type": "string", "description": "Publishable payment gateway key ID only." },
+        "gatewayBackendUrl": { "type": "string", "description": "Optional HTTPS backend order creation URL." },
+        "dailyBonusEnabled": { "type": "boolean", "description": "Deprecated toggle kept false." },
+        "dailyBonusCoins": { "type": "integer", "description": "Deprecated daily bonus coins." },
+        "flashOfferEnabled": { "type": "boolean", "description": "Show live flash offer ticker." },
+        "flashOfferText": { "type": "string", "description": "Live flash offer message." },
+        "youtubeRewardEnabled": { "type": "boolean", "description": "Enable YouTube subscribe reward card." },
+        "youtubeChannelName": { "type": "string", "description": "YouTube channel display name." },
+        "youtubeChannelUrl": { "type": "string", "description": "YouTube channel HTTPS URL." },
+        "youtubeRewardCoins": { "type": "integer", "description": "Coins awarded on verified YouTube subscribe." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "depositUpiId",
+        "depositPayeeName",
+        "bannerPreset",
+        "bannerHeadline",
+        "bannerEnabled",
+        "referralRewardCoins",
+        "minDepositAmount",
+        "minWithdrawalAmount",
+        "supportContact",
+        "maintenanceMode",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated player account stored privately; readable by owner and admin only.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID." },
+        "name": { "type": "string", "description": "In-game name (IGN)." },
+        "freeFireUid": { "type": "string", "description": "Numeric Free Fire UID." },
+        "email": { "type": "string", "description": "Google account email." },
+        "phone": { "type": "string", "description": "Optional contact/WhatsApp phone." },
+        "referralCode": { "type": "string", "description": "Unique uppercase referral code." },
+        "referredByCode": { "type": "string", "description": "Optional referral code entered by user." },
+        "lastPromoCode": { "type": "string", "description": "Most recently redeemed gift code ID." },
+        "lastClaimedReferralUid": { "type": "string", "description": "Most recently claimed referred player UID." },
+        "depositBalance": { "type": "integer", "description": "Non-withdrawable deposit coin balance." },
+        "winningBalance": { "type": "integer", "description": "Withdrawable winning coin balance." },
+        "totalEarnedCoins": { "type": "integer", "description": "Cumulative coins earned." },
+        "totalKills": { "type": "integer", "description": "Cumulative kills." },
+        "totalWins": { "type": "integer", "description": "Cumulative wins." },
+        "matchesJoined": { "type": "integer", "description": "Total matches joined." },
+        "referralCount": { "type": "integer", "description": "Total verified referrals." },
+        "referralCoinsEarned": { "type": "integer", "description": "Total referral coins earned." },
+        "youtubeSubStatus": { "type": "string", "enum": ["NONE", "PENDING", "APPROVED", "REJECTED"] },
+        "youtubeHandle": { "type": "string", "description": "Submitted YouTube @handle." },
+        "youtubeSubmittedAt": { "type": "integer", "description": "Epoch millis when YouTube claim submitted." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId",
+        "name",
+        "email",
+        "referralCode",
+        "depositBalance",
+        "winningBalance",
+        "totalEarnedCoins",
+        "totalKills",
+        "totalWins",
+        "matchesJoined",
+        "referralCount",
+        "referralCoinsEarned",
+        "youtubeSubStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII leaderboard stats visible to signed-in players.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "totalEarnedCoins": { "type": "integer" },
+        "totalWins": { "type": "integer" },
+        "totalKills": { "type": "integer" },
+        "matchesJoined": { "type": "integer" },
+        "publicEntry": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "totalEarnedCoins", "totalWins", "totalKills", "matchesJoined", "publicEntry", "updatedAt"]
+    },
+    "ReferralCode": {
+      "title": "ReferralCode",
+      "description": "Lookup document mapping uppercase referral code to owner UID.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "ownerName", "createdAt"]
+    },
+    "ReferralRecord": {
+      "title": "ReferralRecord",
+      "description": "Non-PII referral record tracking referrer and referred player.",
+      "type": "object",
+      "properties": {
+        "referrerUid": { "type": "string" },
+        "referredUid": { "type": "string" },
+        "referredName": { "type": "string" },
+        "referralCode": { "type": "string" },
+        "rewardCoins": { "type": "integer" },
+        "credited": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referrerUid", "referredUid", "referredName", "referralCode", "rewardCoins", "credited", "createdAt"]
+    },
+    "TournamentMatch": {
+      "title": "TournamentMatch",
+      "description": "Esports tournament match room managed live by admin.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "mode": { "type": "string" },
+        "mapName": { "type": "string" },
+        "entryFee": { "type": "integer" },
+        "prizeSummary": { "type": "string" },
+        "perKillReward": { "type": "integer" },
+        "firstPrize": { "type": "integer" },
+        "secondPrize": { "type": "integer" },
+        "thirdPrize": { "type": "integer" },
+        "mostKillReward": { "type": "integer" },
+        "winReward": { "type": "integer" },
+        "maxSlots": { "type": "integer" },
+        "joinedCount": { "type": "integer" },
+        "scheduledAtMillis": { "type": "integer" },
+        "roomId": { "type": "string" },
+        "roomPassword": { "type": "string" },
+        "status": { "type": "string", "enum": ["UPCOMING", "LIVE", "COMPLETED", "CANCELLED"] },
+        "visible": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "mode", "mapName", "entryFee", "prizeSummary", "maxSlots", "joinedCount", "scheduledAtMillis", "status", "visible", "createdAt", "updatedAt"]
+    },
+    "MatchParticipant": {
+      "title": "MatchParticipant",
+      "description": "Registered player slot in a tournament match.",
+      "type": "object",
+      "properties": {
+        "matchId": { "type": "string" },
+        "userId": { "type": "string" },
+        "playerName": { "type": "string" },
+        "freeFireUid": { "type": "string" },
+        "slotNumber": { "type": "integer" },
+        "kills": { "type": "integer" },
+        "placement": { "type": "integer" },
+        "coinsAwarded": { "type": "integer" },
+        "mostKill": { "type": "boolean" },
+        "paidOut": { "type": "boolean" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["matchId", "userId", "playerName", "freeFireUid", "slotNumber", "kills", "placement", "coinsAwarded", "mostKill", "paidOut", "joinedAt", "updatedAt"]
+    },
+    "DepositRequest": {
+      "title": "DepositRequest",
+      "description": "Deposit verification request visible to owner and admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "amount": { "type": "integer" },
+        "upiIdUsed": { "type": "string" },
+        "utrNumber": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "resolvedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "userEmail", "amount", "upiIdUsed", "utrNumber", "status", "createdAt", "updatedAt"]
+    },
+    "WithdrawalRequest": {
+      "title": "WithdrawalRequest",
+      "description": "Winning-only withdrawal request visible to owner and admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "amount": { "type": "integer" },
+        "userUpiId": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "resolvedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "userEmail", "amount", "userUpiId", "status", "createdAt", "updatedAt"]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Immutable wallet ledger entry under user subcollection.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string" },
+        "bucket": { "type": "string" },
+        "amount": { "type": "integer" },
+        "signedDelta": { "type": "integer" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "bucket", "amount", "signedDelta", "description", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Live dashboard announcements created by admin.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "priority": { "type": "string", "enum": ["INFO", "IMPORTANT", "OFFER", "ALERT"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "priority", "active", "createdAt", "updatedAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "In-app notifications sent by admin to all users or match players.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["ALL_USERS", "MATCH_PLAYERS"] },
+        "targetMatchId": { "type": "string" },
+        "targetMatchTitle": { "type": "string" },
+        "roomId": { "type": "string" },
+        "roomPassword": { "type": "string" },
+        "visible": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "targetType", "visible", "createdAt"]
+    },
+    "NotificationRead": {
+      "title": "NotificationRead",
+      "description": "Per-user marker for read notifications.",
+      "type": "object",
+      "properties": {
+        "readAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["readAt"]
+    },
+    "PromoCode": {
+      "title": "PromoCode",
+      "description": "Gift code managed live by admin.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "rewardCoins": { "type": "integer" },
+        "maxUses": { "type": "integer" },
+        "usedCount": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "rewardCoins", "maxUses", "usedCount", "active", "createdAt", "updatedAt"]
+    },
+    "PromoRedemption": {
+      "title": "PromoRedemption",
+      "description": "Per-user marker preventing duplicate gift code redemption.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "rewardCoins": { "type": "integer" },
+        "redeemedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "rewardCoins", "redeemedAt"]
+    }
+  },
+  "firestore": {
+    "/config/app": { "schema": "AppConfig", "description": "Singleton global app config." },
+    "/users/{userId}": { "schema": "UserProfile", "description": "Private player profiles (owner/admin only)." },
+    "/users/{userId}/transactions/{txId}": { "schema": "WalletTransaction", "description": "User wallet history." },
+    "/users/{userId}/read_notifications/{notificationId}": { "schema": "NotificationRead", "description": "Read notification markers." },
+    "/users/{userId}/promo_redemptions/{codeId}": { "schema": "PromoRedemption", "description": "Redeemed gift codes." },
+    "/leaderboard/{userId}": { "schema": "LeaderboardEntry", "description": "Public non-PII leaderboard entries." },
+    "/referral_codes/{code}": { "schema": "ReferralCode", "description": "Referral code lookup table." },
+    "/referrals/{referredUid}": { "schema": "ReferralRecord", "description": "Referral edges between players." },
+    "/matches/{matchId}": { "schema": "TournamentMatch", "description": "Tournament matches." },
+    "/matches/{matchId}/participants/{userId}": { "schema": "MatchParticipant", "description": "Match participants." },
+    "/deposit_requests/{requestId}": { "schema": "DepositRequest", "description": "UPI/Gateway deposit verification queue." },
+    "/withdrawal_requests/{requestId}": { "schema": "WithdrawalRequest", "description": "Winning-only withdrawal queue." },
+    "/announcements/{announcementId}": { "schema": "Announcement", "description": "Dashboard announcements." },
+    "/notifications/{notificationId}": { "schema": "AppNotification", "description": "Broadcast and match notifications." },
+    "/promo_codes/{codeId}": { "schema": "PromoCode", "description": "Gift codes." }
+  }
+}

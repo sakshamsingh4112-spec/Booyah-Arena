@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booyah Arena — Free Fire Esports Tournaments</title>
+  <meta name="description" content="Join Booyah Arena for competitive Free Fire tournaments across BR Full Map, BR Survival, CS 4v4, CS 1v1 Headshot, and High Entry BR matches. FairPlay protected." />
+  <meta name="theme-color" content="#040208" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --bg: #040208;
+      --surface: #0e071a;
+      --surface-high: #170c2a;
+      --border: #2a1847;
+      --violet: #9e38ff;
+      --violet-bright: #c47bff;
+      --magenta: #ff2e93;
+      --gold: #ffd54f;
+      --emerald: #00e676;
+      --cyan: #24e5ff;
+      --crimson: #ff3b5c;
+      --text: #f6f2ff;
+      --muted: #b5a6cc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(158, 56, 255, 0.24), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(255, 46, 147, 0.16), transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(36, 229, 255, 0.10), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(8, 3, 18, 0.82);
+      border-bottom: 1px solid rgba(196, 123, 255, 0.22);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      font-size: 1.15rem;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--violet), var(--magenta));
+      box-shadow: 0 0 18px rgba(158, 56, 255, 0.55);
+    }
+    .brand span { color: var(--violet-bright); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.3px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--violet), var(--magenta));
+      color: #fff;
+      box-shadow: 0 8px 26px rgba(158, 56, 255, 0.42);
+    }
+    .btn-outline {
+      background: var(--surface-high);
+      color: var(--text);
+      border: 1px solid rgba(196, 123, 255, 0.55);
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--bg);
+      box-shadow: 0 8px 24px rgba(255, 213, 79, 0.28);
+    }
+    .btn-yt {
+      background: var(--crimson);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(255, 59, 92, 0.35);
+    }
+
+    /* Hero */
+    .hero { padding: 72px 0 48px; text-align: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(158, 56, 255, 0.16);
+      border: 1px solid rgba(196, 123, 255, 0.48);
+      color: var(--violet-bright);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 22px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5.4vw, 4.1rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.5px;
+      margin-bottom: 18px;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, var(--violet-bright), var(--magenta), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 660px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    /* Launch Countdown */
+    .countdown-card {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(158, 56, 255, 0.16), rgba(23, 12, 42, 0.94));
+      border: 1px solid rgba(196, 123, 255, 0.45);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+    .countdown-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--gold);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .time-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 6px;
+    }
+    .time-num {
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      font-weight: 900;
+      color: var(--text);
+    }
+    .time-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: -0.3px;
+    }
+    .section-head p { color: var(--muted); font-size: 0.96rem; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .badge-live { background: rgba(255, 59, 92, 0.2); color: #ff6d87; border: 1px solid rgba(255, 59, 92, 0.5); }
+    .badge-fair { background: rgba(30, 55, 184, 0.85); color: #fff; border: 1px solid rgba(107, 139, 255, 0.7); }
+
+    /* Modes Grid — 2 columns matching the app */
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .mode-card {
+      position: relative;
+      border-radius: 20px;
+      padding: 24px;
+      background:
+        linear-gradient(155deg, rgba(158, 56, 255, 0.20), rgba(14, 7, 26, 0.96) 58%),
+        var(--surface);
+      border: 1.5px solid rgba(158, 56, 255, 0.48);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .mode-card:hover { transform: translateY(-3px); border-color: var(--magenta); }
+    .mode-card.featured {
+      grid-column: 1 / -1;
+      background:
+        linear-gradient(120deg, rgba(255, 213, 79, 0.16), rgba(158, 56, 255, 0.22) 50%, rgba(14, 7, 26, 0.96)),
+        var(--surface);
+      border-color: rgba(255, 213, 79, 0.65);
+    }
+    .mode-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .mode-card h3 { font-size: 1.32rem; font-weight: 900; }
+    .mode-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .stat-chip {
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .stat-chip strong { color: var(--gold); }
+    .stat-chip.win strong { color: var(--emerald); }
+    .mode-card p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .feature-card {
+      border-radius: 18px;
+      padding: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(158, 56, 255, 0.18);
+      border: 1px solid rgba(196, 123, 255, 0.45);
+      color: var(--violet-bright);
+      margin-bottom: 4px;
+    }
+    .feature-card h3 { font-size: 1.05rem; font-weight: 800; }
+    .feature-card p { color: var(--muted); font-size: 0.9rem; }
+
+    /* YouTube Promo */
+    .yt-banner {
+      border-radius: 22px;
+      padding: 28px;
+      background: linear-gradient(120deg, rgba(255, 59, 92, 0.24), rgba(29, 7, 51, 0.95) 55%, var(--surface));
+      border: 1.5px solid rgba(255, 59, 92, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .yt-banner h3 { font-size: 1.4rem; font-weight: 900; margin-bottom: 4px; }
+    .yt-banner p { color: var(--muted); max-width: 560px; font-size: 0.95rem; }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .step-card {
+      background: var(--surface-high);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--violet), var(--magenta));
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+    .step-card h3 { font-size: 1.06rem; font-weight: 800; margin-bottom: 6px; }
+    .step-card p { color: var(--muted); font-size: 0.9rem; }
+
+    /* Rules / Download Box */
+    .download-box {
+      text-align: center;
+      padding: 46px 26px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(158, 56, 255, 0.22), rgba(14, 7, 26, 0.96) 65%);
+      border: 1.6px solid rgba(196, 123, 255, 0.55);
+    }
+    .download-box h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 900; margin-bottom: 10px; }
+    .download-box p { color: var(--muted); max-width: 600px; margin: 0 auto 24px; }
+    .note {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--gold);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0 42px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .features-grid, .steps-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .modes-grid { grid-template-columns: 1fr; }
+      .countdown-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L14.8 8.5L22 9.2L16.5 13.8L18.2 21L12 17.3L5.8 21L7.5 13.8L2 9.2L9.2 8.5L12 2Z"/>
+          </svg>
+        </span>
+        BOOYAH <span>ARENA</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#modes">Modes</a>
+        <a href="#features">Features</a>
+        <a href="#how">How to Play</a>
+        <a href="#rules">FairPlay</a>
+        <a href="#support">Support</a>
+      </nav>
+      <a href="#download" class="btn btn-primary">Download App</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="pill"><span class="dot"></span> Official Free Fire Esports Platform</div>
+        <h1>Drop In. Frag Out.<br><span class="gradient-text">Claim Booyah.</span></h1>
+        <p>Compete in verified Free Fire custom room tournaments across 5 exciting modes. Instant Razorpay coin deposits, transparent slot tracking, and fast winning-only withdrawals.</p>
+        <div class="hero-actions">
+          <a href="#download" class="btn btn-primary">Get Android App</a>
+          <a href="#modes" class="btn btn-outline">Explore 5 Modes</a>
+        </div>
+
+        <div class="countdown-card" id="launchCard">
+          <div class="countdown-title" id="launchLabel">Grand Tournaments Launch — 1 January 2027</div>
+          <div class="countdown-grid" id="countdownGrid">
+            <div class="time-box"><div class="time-num" id="cdDays">00</div><div class="time-label">Days</div></div>
+            <div class="time-box"><div class="time-num" id="cdHours">00</div><div class="time-label">Hours</div></div>
+            <div class="time-box"><div class="time-num" id="cdMins">00</div><div class="time-label">Minutes</div></div>
+            <div class="time-box"><div class="time-num" id="cdSecs">00</div><div class="time-label">Seconds</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modes -->
+    <section id="modes">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Tournament Modes <span class="badge badge-live">Live</span></h2>
+            <p>Choose your battleground — fair entry fees and clear coin payouts.</p>
+          </div>
+        </div>
+
+        <div class="modes-grid">
+          <article class="mode-card">
+            <div class="mode-top">
+              <h3>BR Full Map</h3>
+              <span class="badge badge-fair">FairPlay : ON</span>
+            </div>
+            <div class="mode-stats">
+              <div class="stat-chip">Entry: <strong>10 Coins</strong></div>
+              <div class="stat-chip win">Reward: <strong>7 Coins / Kill</strong></div>
+            </div>
+            <p>Classic Battle Royale custom room. Every confirmed elimination earns you 7 winning coins directly in your wallet.</p>
+          </article>
+
+          <article class="mode-card">
+            <div class="mode-top">
+              <h3>BR Survival</h3>
+              <span class="badge badge-fair">FairPlay : ON</span>
+            </div>
+            <div class="mode-stats">
+              <div class="stat-chip">Entry: <strong>80 Coins</strong></div>
+              <div class="stat-chip win">1st: <strong>180</strong> • 2nd: <strong>150</strong> • 3rd: <strong>120</strong></div>
+              <div class="stat-chip win">Most Kills: <strong>145</strong></div>
+            </div>
+            <p>Outlast the entire lobby to claim podium prizes, plus a bonus 145 coins for the top fragger.</p>
+          </article>
+
+          <article class="mode-card">
+            <div class="mode-top">
+              <h3>CS 4v4</h3>
+              <span class="badge badge-fair">FairPlay : ON</span>
+            </div>
+            <div class="mode-stats">
+              <div class="stat-chip">Entry: <strong>50 Coins</strong></div>
+              <div class="stat-chip win">Winning: <strong>80 Coins / Player</strong></div>
+            </div>
+            <p>Fast-paced Clash Squad showdown. Each player on the winning squad receives 80 coins.</p>
+          </article>
+
+          <article class="mode-card">
+            <div class="mode-top">
+              <h3>CS 1v1 Headshot</h3>
+              <span class="badge badge-fair">FairPlay : ON</span>
+            </div>
+            <div class="mode-stats">
+              <div class="stat-chip">Entry: <strong>80 Coins</strong></div>
+              <div class="stat-chip win">Winner: <strong>125 Coins</strong></div>
+            </div>
+            <p>Pure skill headshot-only duel. Beat your opponent and walk away with 125 winning coins.</p>
+          </article>
+
+          <article class="mode-card featured">
+            <div class="mode-top">
+              <h3>High Entry BR Full Map</h3>
+              <span class="badge badge-fair">High Stakes • FairPlay : ON</span>
+            </div>
+            <div class="mode-stats">
+              <div class="stat-chip">Entry: <strong>500 Coins</strong></div>
+              <div class="stat-chip win">Reward: <strong>370 Coins / Kill</strong></div>
+            </div>
+            <p>Built for elite players ready for big action. Drop hot, rack up confirmed kills, and earn massive winning coins per frag.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- YouTube Promo -->
+    <section>
+      <div class="container">
+        <div class="yt-banner">
+          <div>
+            <h3>Subscribe on YouTube & Get +2 Coins</h3>
+            <p>Subscribe to our official YouTube channel, submit your @handle inside the Booyah Arena app, and receive +2 bonus coins after admin verification.</p>
+          </div>
+          <!-- Replace href with your real YouTube channel URL -->
+          <a href="#support" class="btn btn-yt">Open Channel in App</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Built for Real Esports Players</h2>
+            <p>Everything you need for smooth, honest Free Fire tournaments.</p>
+          </div>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">⚡</div>
+            <h3>Instant Coin Deposits</h3>
+            <p>Add exact amounts via Razorpay Checkout (1 ₹ = 1 Coin) and see coins credit automatically to your wallet.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🏆</div>
+            <h3>Live Slots & Leaderboards</h3>
+            <p>See real joined player counts and remaining slots. Climb the top earners leaderboard with every match.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">💸</div>
+            <h3>Winning-Only Withdrawals</h3>
+            <p>Withdraw your earned winning coins directly to your UPI ID with full transaction history.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🔑</div>
+            <h3>Room ID & Pass Alerts</h3>
+            <p>Registered match players receive room ID and password notifications right inside the app.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🎁</div>
+            <h3>Referrals & Gift Codes</h3>
+            <p>Invite friends with your unique code to earn 1 coin per referral, plus redeem special admin gift code drops.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🛡️</div>
+            <h3>FairPlay Protected</h3>
+            <p>Zero tolerance for hacks, scripts, or teaming. Every match result is verified before payouts are credited.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Play -->
+    <section id="how">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>How It Works</h2>
+            <p>Start competing in three quick steps.</p>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Download & Sign Up</h3>
+            <p>Install the Booyah Arena Android app and create your account using your real Free Fire UID and IGN.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Add Coins & Join a Slot</h3>
+            <p>Select a tournament mode, reserve your slot, and receive the Room ID & Password before match start.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Win & Withdraw</h3>
+            <p>Dominate the match. Winning coins are added after verification and can be withdrawn directly to your UPI.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rules & FairPlay -->
+    <section id="rules">
+      <div class="container">
+        <div class="feature-card" style="padding: 28px; border-color: rgba(0, 230, 118, 0.35);">
+          <h3 style="color: var(--emerald); font-size: 1.2rem; margin-bottom: 8px;">Official FairPlay Policy</h3>
+          <p style="color: var(--text); font-size: 0.94rem;">
+            Only registered Free Fire UIDs are allowed inside custom rooms. Hacks, config files, emulators (unless specified), and teaming result in immediate disqualification without refund. Only winning coins are eligible for withdrawal.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section id="download">
+      <div class="container">
+        <div class="download-box">
+          <h2>Ready to Play?</h2>
+          <p>Download the Booyah Arena Android app to view live matches, claim gift codes, and join your next Free Fire tournament.</p>
+          <!-- Replace # with your hosted APK URL or Google Play link -->
+          <a href="#" class="btn btn-gold" id="apkBtn">Download Booyah Arena APK</a>
+          <button type="button" class="btn btn-primary" id="installPwaBtn" style="display:none; margin-left:10px;">Install Web App</button>
+          <div class="note" id="apkNote">Admin note: Replace the download link in <code>index.html</code> with your exported APK link, or install directly from Chrome (no Play Store fee!).</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="support">
+    <div class="container footer-inner">
+      <div><strong>BOOYAH ARENA</strong> — Free Fire Esports Tournaments</div>
+      <div>Support: <a href="https://wa.me/917054435177?text=Hi%20Booyah%20Arena%20Support" target="_blank" rel="noopener" style="color: var(--emerald);">WhatsApp +91 7054435177</a></div>
+      <div>© <span id="year">2026</span> Booyah Arena. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Auto-countdown to 1 January 2027 (switches to Live message on/after launch date)
+    const launchTarget = new Date("2027-01-01T00:00:00+05:30").getTime();
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = launchTarget - now;
+      if (diff <= 0) {
+        document.getElementById("launchLabel").textContent = "Tournament Season Is Live Now!";
+        document.getElementById("countdownGrid").style.display = "none";
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById("cdDays").textContent = String(d).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(h).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(m).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(s).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Friendly reminder if placeholder APK link is clicked
+    document.getElementById("apkBtn").addEventListener("click", function (e) {
+      if (this.getAttribute("href") === "#") {
+        e.preventDefault();
+        document.getElementById("apkNote").textContent = "Upload your exported Booyah Arena APK and set its download URL on this button to enable instant downloads.";
+      }
+    });
+
+    // Free Chrome Web App (PWA) install support
+    let deferredPrompt = null;
+    const installBtn = document.getElementById("installPwaBtn");
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = "inline-flex";
+    });
+    installBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.style.display = "none";
+    });
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

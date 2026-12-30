@@ -1,0 +1,18 @@
+{
+  "name": "Booyah Arena — Free Fire Tournaments",
+  "short_name": "Booyah Arena",
+  "description": "Free Fire esports tournaments across 5 modes. Install free from Chrome.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#040208",
+  "theme_color": "#9e38ff",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

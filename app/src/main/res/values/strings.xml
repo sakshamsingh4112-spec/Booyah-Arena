@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Booyah Arena</string>
+    <string name="app_tagline">FREE FIRE ESPORTS TOURNAMENTS</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_leaderboard">Leaderboard</string>
+    <string name="nav_matches">Matches</string>
+    <string name="nav_wallet">Wallet</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_referral">Referral</string>
+
+    <!-- Launch notice -->
+    <string name="launch_notice_title">TOURNAMENTS START 1 JANUARY 2027</string>
+    <string name="launch_notice_subtitle">Register your squad, load your wallet, and lock your slots before the season opens.</string>
+
+    <!-- Empty states -->
+    <string name="no_upcoming_matches_title">No Upcoming Matches</string>
+    <string name="no_upcoming_matches_desc">Check back soon. As soon as the admin schedules a tournament, it will appear here live.</string>
+    <string name="no_leaderboard_title">No Earnings Recorded Yet</string>
+    <string name="no_leaderboard_desc">Compete in Booyah Arena tournaments to climb to the top of the leaderboard.</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_app_logo">Booyah Arena emblem</string>
+    <string name="cd_hero_banner">Booyah Arena tournament banner</string>
+    <string name="cd_mode_banner">Tournament mode artwork</string>
+    <string name="cd_upi_qr">UPI payment QR code</string>
+    <string name="cd_copy">Copy to clipboard</string>
+    <string name="cd_share">Share referral code</string>
+    <string name="cd_back">Navigate back</string>
+</resources>

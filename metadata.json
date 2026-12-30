@@ -1,0 +1,6 @@
+{
+  "name": "Booyah Arena",
+  "description": "Competitive Free Fire esports tournament app with live brackets, wallet deposits via UPI QR, referrals, leaderboards, and admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
